@@ -1,0 +1,193 @@
+/* Resetando estilos padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo */
+body {
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Estilo para a logo */
+.logo {
+    position: fixed;
+    top: 20px;
+    left: 200px;
+    width: 300px;  /* Tamanho aumentado da logo */
+    height: 150px;  /* Para manter a proporção da imagem */
+     /* Garantir que a logo apareça acima de outros elementos */
+}
+
+
+/* Imagem de fundo */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; /* A imagem de fundo deve ficar atrás de outros conteúdos */
+}
+
+.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+}
+
+/* Container de conteúdo */
+.content-container {
+    width: 90%;
+    max-width: 500px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    text-align: center;
+    position: absolute;  /* Para centralizar corretamente no body */
+    top: 50%;  /* 50% da altura da tela */
+    left: 50%;  /* 50% da largura da tela */
+    transform: translate(-50%, -50%);  /* Ajusta para centralizar exato */
+}
+
+/* Título Feedback */
+.feedback-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+/* Formulário */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Texto acima do campo de formulário */
+.feedback-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+/* Campo de texto */
+.feedback-textarea,
+.feedback-input,
+.feedback-select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #555;
+    background-color: #f8f9fa;
+    resize: none;
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Efeito ao focar no campo */
+.feedback-textarea:focus,
+.feedback-input:focus,
+.feedback-select:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+    outline: none;
+}
+
+/* Botão de envio */
+.feedback-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Efeito ao passar o mouse no botão */
+.feedback-button:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+/* Efeito ao clicar no botão */
+.feedback-button:active {
+    transform: scale(0.95);
+}
+
+/* Mensagens de sucesso ou erro */
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Estilo dos emojis de estrelas */
+.stars {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.stars span {
+    font-size: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+.stars span:hover {
+    transform: scale(1.3);
+}
+
+.stars span.selected {
+    color: gold;
+    transform: scale(1.2);
+}
+
+/* Comentário na cor cinza */
+.feedback-textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #777; /* Cinza */
+    background-color: #f8f9fa;
+    resize: none;
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.feedback-textarea:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+    outline: none;
+}

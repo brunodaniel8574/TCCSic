@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles8.css') }}">
+    <style>
+        /* Estilo para a logo */
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100px;  /* Ajuste o tamanho conforme necessário */
+            height: auto;
+        }
+
+        /* Estilo da imagem de fundo */
+        .background {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo no canto esquerdo da tela -->
+    <img class="logo" src="{{url_for('static', filename='Imagens/logotipo.png')}}" alt="Logo">
+
+    <!-- Imagem de fundo -->
+    <div class="background">
+        <img class="background-image" src="{{url_for('static', filename='Images/planodefundo.png')}}" alt="Imagem de fundo">
+    </div>
+
+    <div class="content-container">
+        <!-- Saudação com nome do usuário -->
+        <h1 class="feedback-title">Deixe seu Feedback, {{ fname }}</h1>
+
+        <form class="feedback-form" method="POST" action="{{ url_for('feedback', pergunta_id=pergunta_id) }}">
+            <label class="feedback-label" for="comentario">Comentário:</label>
+            <textarea class="feedback-textarea" id="comentario" name="comentario" rows="4" placeholder="Escreva seu comentário" required></textarea>
+            
+            <div class="feedback-label">Classificação:</div>
+            <div class="stars" id="star-rating">
+                <span data-value="1">⭐</span>
+                <span data-value="2">⭐</span>
+                <span data-value="3">⭐</span>
+                <span data-value="4">⭐</span>
+                <span data-value="5">⭐</span>
+            </div>
+            <input type="hidden" id="estrelas" name="estrelas" required>
+            
+            <button class="feedback-button" type="submit">Enviar Feedback</button>
+        </form>
+
+        {% if success is not none %}
+            <p class="message {{ 'success-message' if success else 'error-message' }}">
+                {{ "Feedback enviado com sucesso!" if success else "Erro ao enviar o feedback." }}
+            </p>
+        {% endif %}
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const stars = document.querySelectorAll("#star-rating span");
+            const estrelasInput = document.getElementById("estrelas");
+
+            stars.forEach((star, index) => {
+                star.addEventListener("click", () => {
+                    // Define a classificação selecionada
+                    estrelasInput.value = index + 1;
+
+                    // Atualiza as classes selecionadas
+                    stars.forEach((s, i) => {
+                        if (i <= index) {
+                            s.classList.add("selected");
+                        } else {
+                            s.classList.remove("selected");
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

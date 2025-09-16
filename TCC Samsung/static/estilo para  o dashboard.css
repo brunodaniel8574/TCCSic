@@ -1,0 +1,116 @@
+@font-face {
+    font-family: 'FonteLogin'; /* Nome que você usará para referenciar a fonte */
+    src: url('Fontes/Morica\ PERSONAL\ USE\ ONLY!.woff') format('woff'); /* URL relativa para o arquivo .woff */
+    font-weight: normal; /* Defina o peso da fonte, se necessário */
+    font-style: normal;  /* Defina o estilo da fonte, se necessário */
+}
+html, body {
+    height: 100%; /* Garante que o HTML e o body ocupem toda a altura da tela */
+    margin: 0; /* Remove a margem padrão do body */
+    overflow: hidden; /* Remove as barras de rolagem */
+}
+
+.planodefundo {
+    position: absolute; /* Remove a imagem da normalidade do fluxo do documento */
+    top: 0; /* Alinha a imagem ao topo */
+    left: 0; /* Alinha a imagem à esquerda */
+    width: 100vw; /* Define a largura da imagem para 100% da largura da viewport */
+    height: 100vh; /* Define a altura da imagem para 100% da altura da viewport */
+    object-fit: cover; /* Faz a imagem cobrir toda a área sem distorção */
+}
+
+.logosite3 {
+    position: absolute;
+    top: -200px;
+    left: 10px;
+    width: 600px;
+    height: 600px;
+}
+.retanguloSombra {
+    position: absolute;
+    top: 100px;
+    left: 600px;
+    width: 350px; /* Largura do retângulo */
+    height: 400px; /* Altura do retângulo */
+    background-color: #b8c2eb; /* Cor de fundo do retângulo */
+    border-radius: 20px; /* Raio das bordas arredondadas */
+    border: 5px solid #000; /* Borda do retângulo */
+}
+.retangulo {
+    position: absolute;
+    top: 90px;
+    left: 615px;
+    width: 425px; /* Largura do retângulo */
+    height: 398px; /* Altura do retângulo */
+    background-color: #ffffff; /* Cor de fundo do retângulo */
+    border-radius: 20px; /* Raio das bordas arredondadas */
+    border: 5px solid #000;
+}
+/*Estilo do Texto do Cadastro*/
+.textocima{
+    position: absolute;
+    top: 58px;
+    left: 675px;
+    font-size: 40px;
+    font-family: 'FonteLogin', sans-serif;
+    color: #597cff;
+}
+.textomeio{
+    position: absolute;
+    top: 95px;
+    left: 675px;
+    font-size: 40px;
+    font-family: 'FonteLogin', sans-serif;
+    color: #597cff;
+}
+
+/*Começo do Nome de Usuario*/
+.nomeusuario{
+    position: absolute;
+    top: 7px;
+    width: 289px;
+    height: 15px; /* Altura para deixar o input retangular */
+    padding: 10px;
+    background-color: #b8b8b8;
+    border-radius: 15px; /* Bordas arredondadas */
+    border: 0px; /* Remove a borda padrão */
+    border-color: #ffffff; /* Define a cor da borda (não visível aqui) */
+    outline: none; /* Remove o contorno preto ao clicar no campo de entrada */
+    font-size: 16px; /* Tamanho da fonte */
+}
+.retangulo01 {
+    position: absolute;
+    top: 220px;
+    left: 640px;
+    width: 350px;
+    height: 50px;
+    background-color: #b8b8b8; /* Cor de fundo */
+    border-radius: 20px; /* Bordas arredondadas */
+}
+/*FIM*/
+
+/*Começo do Idade*/
+.idade{
+    position: absolute;
+    top: 7px;
+    width: 289px;
+    height: 15px; /* Altura para deixar o input retangular */
+    padding: 10px;
+    background-color: #b8b8b8;
+    border-radius: 15px; /* Bordas arredondadas */
+    border: 0px; /* Remove a borda padrão */
+    border-color: #ffffff; /* Define a cor da borda (não visível aqui) */
+    outline: none; /* Remove o contorno preto ao clicar no campo de entrada */
+    font-size: 16px; /* Tamanho da fonte */
+}
+.retangulo02 {
+    position: absolute;
+    top: 300px;
+    left: 640px;
+    width: 350px;
+    height: 50px;
+    background-color: #b8b8b8; /* Cor de fundo */
+    border-radius: 20px; /* Bordas arredondadas */
+}
+/*FIM*/
+

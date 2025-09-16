@@ -1,0 +1,330 @@
+
+@font-face {
+    font-family: 'FonteBanco';
+    src: url('Fontes/Mouldy\ Cheese.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FonteUsuario';
+    src: url('Fontes/Pinky\ Blues.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Fonte1';
+    src: url('Fontes/Garet-Book.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Fonte2';
+    src: url('Fontes/Garet-Book.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Fonte3';
+    src: url('Fontes/Garet-Heavy.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Fonte4';
+    src: url('Fontes/Garet-Heavy.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FonteTexto';
+    src: url('Fontes/Garet-Book.woff') format('woff');
+    src: url('Fontes/Garet-Book.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fonte5';
+    src: url('Fontes/GlukEtiudaNo23-Semibold_Personal_Use.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: auto;
+}
+
+.planodefundo {
+    position: absolute; /* O fundo rola junto com o conteúdo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 300%; /* Aumente o valor para mais espaço de rolagem */
+    object-fit: cover;
+    z-index: -1; /* Mantém o plano de fundo atrás dos elementos */
+    background: url('planodefundo.jpg') no-repeat center center fixed; /* Insira sua imagem */
+    background-size: cover; /* Faz com que a imagem cubra toda a área */
+}
+
+.retangulo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8000px;
+    height: 200px;
+    background-color: #ffffff;
+    padding-bottom: 25px;
+}
+
+.logotipo {
+    position: fixed;
+    top: -150px;
+    left: 10px;
+    width: 500px;
+    height: 500px;
+}
+
+.circle {
+    position: absolute;
+    top: 50px;
+    right: 248px;
+    width: 90px;
+    height: 90px;
+    background-color: #8f8f8f;
+    border: 7px solid #000000;
+    border-radius: 50%;
+}
+
+.imglogin {
+    position: absolute;
+    top: 65px;
+    right: 257px;
+    height: 70px;
+    width: 90px;
+}
+
+.container {
+    position: absolute;
+    top: 65px;
+    right: 55px;
+    height: 30px;
+    width: 150px;
+    background-color: #ffffff;
+    padding: 20px;
+    border: none;
+}
+
+p {
+    position: absolute;
+    top: -12px;
+    left: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'FonteUsuario', sans-serif;
+}
+
+.p2 {
+    position: absolute;
+    top: 15px;
+    left: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'FonteUsuario', sans-serif;
+}
+
+.logotipo {
+    position: absolute;
+    top: -200px;
+    margin-left: 10px;
+    height: 600px;
+    width: 600px;
+}
+
+.container3 {
+    position: absolute;
+    top: 230px;
+    right: 390px;
+    height: 380px;
+    width: 1050px;
+    background-color: #fff;
+    padding: 20px;
+    border: 5px dotted #000;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color:  #fff;
+}
+
+.container3::-webkit-scrollbar {
+    width: 8px;
+}
+
+.container3::-webkit-scrollbar-thumb {
+    background-color: #60c100;
+    border-radius: 4px;
+}
+
+.container3 p {
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+/* Estilo do botão "Correto" */
+.Correto {
+    position: fixed; /* Fixar o botão na tela */
+    top: 550px; /* Posição vertical fixa */
+    left: 350px; /* Alinhado à esquerda */
+    width: 220px;
+    background-color: #60c100;
+    color: #ffffff;
+    border: 2px solid #4caf00;
+    border-radius: 20px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-family: 'FonteBanco', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efeito hover para o botão "Correto" */
+.Correto:hover {
+    background-color: #4caf00;
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    border-color: #388e3c; /* Alteração da borda no hover */
+}
+
+/* Estilo do botão "Incorreto" */
+.Incorreto {
+    position: fixed; /* Fixar o botão na tela */
+    top: 550px; /* Posição vertical fixa para o botão "Incorreto" */
+    left: 50px; /* Alinhado à esquerda */
+    width: 220px;
+    background-color: #ff4d4d;
+    color: #ffffff;
+    border: 2px solid #e60000;
+    border-radius: 20px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-family: 'FonteBanco', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efeito hover para o botão "Incorreto" */
+.Incorreto:hover {
+    background-color: #e60000;
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    border-color: #c2185b; /* Alteração da borda no hover */
+}
+
+
+
+.pergunta-resposta {
+    display: block;
+    flex-direction: column-reverse;
+    padding: 10px;
+    max-width: 300px;
+    left: -200px;
+    margin: -15px auto;
+
+}
+
+.pergunta-resposta p {
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    display: block;
+    top:  -1000px;
+
+}
+
+.pergunta-resposta p strong {
+    font-weight: bold;
+}
+
+.pergunta-resposta2 p {
+    top: 50px;
+}
+
+.parametro p {
+    top: 25px;
+    left: 650px;
+}
+
+.pergunta p {
+    top: 50px;
+    left: 650px;
+}
+
+.responder-link {
+    color: #007BFF;
+    font-size: 16px;
+    font-family: 'FonteTexto', sans-serif;
+}
+
+/* NOVOS ESTILOS ADICIONADOS */
+
+.resposta-professor {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    font-size: 16px;
+    color: #333;
+    background-color: #fff;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.resposta-professor:focus {
+    border-color: #1d70b8;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.resposta-professor::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.container4 {
+    position: relative;
+    top: 0px;
+    text-align: justify;
+    font-size: 1.2rem;
+    right: 30px;
+}
+
+.container4 p {
+    font-size: 18px; /* Ajuste conforme necessário */
+    word-wrap: break-word; /* Quebra palavras longas */
+    overflow-wrap: break-word; /* Garantia adicional */
+}
+
+#resposta {
+    width: 100%; /* Ajuste a largura conforme necessário */
+    max-height: 400px; /* Ajuste a altura conforme necessário */
+    overflow: auto; /* Adiciona rolagem se o conteúdo exceder o tamanho */
+    word-wrap: break-word; /* Quebra palavras longas para evitar ultrapassar a largura */
+    padding: 10px; /* Espaço interno */
+    box-sizing: border-box; /* Inclui o padding na largura e altura */
+}
+/* Ajustes para o comportamento da rolagem e alinhamento */
+.Correto, .Incorreto {
+    display: fixed; /* Para garantir que fiquem visíveis ao rolar */
+}
+

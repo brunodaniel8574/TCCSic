@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Perguntas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* Estilos gerais da página */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 100px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        /* Estilo da mensagem "Nenhuma pergunta foi enviada ainda" */
+        .message {
+            font-size: 1.2em;
+            color: #888;
+            margin-top: 10px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Estilo da div redonda no canto superior */
+        .upload-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+            font-size: 1.5em;
+            overflow: hidden;
+        }
+
+        /* Estilo da div que contém a imagem, nome e email */
+        .user-info {
+            position: absolute;
+            top: 20px;
+            left: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background-color: #d3d3d3;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info .name-email {
+            display: flex;
+            flex-direction: column;
+            margin-left: 15px;
+        }
+
+        .user-info .name-email p {
+            margin-bottom: 5px;
+        }
+
+        /* Estilo do input de arquivo oculto */
+        #file-input {
+            display: none;
+        }
+
+        /* Estilo da imagem dentro da div redonda */
+        #user-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Estilo para a tabela */
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        thead th {
+            text-align: left;
+            padding: 12px 15px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #dddddd;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td, th {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #888;
+        }
+
+        .status.respondida {
+            color: #4CAF50;
+        }
+
+        .action {
+            color: #ff9800;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delete-button {
+            text-decoration: none;
+            color: #f44336;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .delete-button:hover {
+            color: #d32f2f;
+        }
+
+        /* Estilo responsivo */
+        @media (max-width: 768px) {
+            table {
+                width: 95%;
+            }
+
+            th, td {
+                font-size: 0.9em;
+                padding: 8px 10px;
+            }
+        }
+
+        /* Estilo do botão de logout */
+        .logout-btn {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .logout-link {
+            font-size: 1.2em;
+            color: #ffffff;
+            background-color: #f44336;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .logout-link:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Botão de upload de imagem -->
+<div class="upload-btn" onclick="document.getElementById('file-input').click()">
+    <img id="user-image" src="{{ url_for('static', filename='Images/tutor.png') }}" alt="Imagem do Tutor">
+</div>
+<input type="file" id="file-input" accept="image/*" onchange="handleFileUpload(event)">
+
+<!-- Informações do usuário -->
+<div class="user-info">
+    <div class="name-email">
+        <p><strong>Nome:</strong> {{ name }}</p>
+        <p><strong>Email:</strong> <a href="mailto:{{ email_tutor }}">{{ email_tutor }}</a></p>
+    </div>
+</div>
+
+<!-- Lista de Perguntas -->
+<h2>Controle de Perguntas</h2>
+
+<div class="perguntas-lista">
+    {% if perguntas %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Pergunta</th>
+                    <th>Status</th>
+                    <th>Data de Criação</th>
+                    <th>Aluno</th>
+                    <th>Email do Aluno</th>
+                    <th>Estrelas</th>
+                    <th>Comentário</th>
+                    <th>Excluir</th>
+                    <th>Responder</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pergunta in perguntas %}
+                    <tr>
+                        <td>{{ pergunta.pergunta_id }}</td>
+                        <td>{{ pergunta.texto }}</td>
+                        <td>
+                            <span class="status {% if pergunta.status == 'respondida' %}respondida{% else %}pendente{% endif %}">
+                                {{ pergunta.status }}
+                            </span>
+                        </td>
+                        <td>{{ pergunta.data_criacao }}</td>
+                        <td>{{ pergunta.aluno }}</td>
+                        <td><a href="mailto:{{ pergunta.email }}">{{ pergunta.email }}</a></td>
+                        <td>
+                            {% if pergunta.estrelas %}
+                                {{ pergunta.estrelas }} estrelas
+                            {% else %}
+                                Nenhum feedback
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if pergunta.comentario %}
+                                "{{ pergunta.comentario }}"
+                            {% else %}
+                                Sem comentário
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('excluir_pergunta', pergunta_id=pergunta.pergunta_id) }}" class="delete-button"
+                               onclick="return confirm('Tem certeza que deseja excluir esta pergunta?');">Excluir</a>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('responder_pergunta', pergunta_id=pergunta.pergunta_id) }}" class="action">Responder</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="message">Não há perguntas para exibir.</p>
+    {% endif %}
+</div>
+
+<!-- Botão de Logout -->
+<div class="logout-btn">
+    <a href="{{ url_for('logout2') }}" class="logout-link">Sair</a>
+</div>
+
+<script>
+    function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('user-image').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            alert("Imagem carregada: " + file.name);
+        }
+    }
+</script>
+
+</body>
+</html>

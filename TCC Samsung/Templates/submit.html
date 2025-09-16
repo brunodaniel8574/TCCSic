@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulário com ALTCHA</title>
+    <script src="https://altcha.org/api.js" defer></script>
+</head>
+<body>
+    <h2>Formulário de Teste ALTCHA</h2>
+    <form id="myForm" action="{{ url_for('submit_enviar') }}" method="POST">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required />
+    
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+    
+        <!-- ALTCHA Widget -->
+        <div altcha-sitekey="ckey_012073fdab825f6632f8253b9789"></div>
+    
+        <button type="submit">Enviar</button>
+    </form>
+    
+
+    <script>
+        document.getElementById('myForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            // Obtém o token do ALTCHA
+            const token = document.querySelector('[altcha-sitekey]').getAttribute('data-token');
+
+            if (!token) {
+                alert('Por favor, complete o desafio ALTCHA!');
+                return;
+            }
+
+            // Envia o formulário com o token ALTCHA
+            const formData = new FormData(this);
+            formData.append('altcha_token', token);
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('Verificação ALTCHA bem-sucedida!');
+                } else {
+                    alert(`Erro: ${data.error}`);
+                }
+            } catch (error) {
+                console.error('Erro ao enviar formulário:', error);
+            }
+        });
+    </script>
+</body>
+</html>

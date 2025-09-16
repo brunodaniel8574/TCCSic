@@ -1,0 +1,366 @@
+@font-face {
+    font-family: 'FonteBanco'; 
+    src: url('Fontes/Mouldy\ Cheese.woff2') format('woff2'); 
+    font-weight: normal; 
+    font-style: normal;  
+}
+@font-face {
+    font-family: 'FonteUsuario'; 
+    src: url('Fontes/Pinky\ Blues.woff2') format('woff2'); 
+    font-weight: normal; 
+    font-style: normal;  
+}
+@font-face {
+    font-family: 'Fonte1'; 
+    src: url('Fontes/Garet-Book.woff') format('woff'); 
+    font-weight: normal; 
+    font-style: normal;  
+}
+@font-face {
+    font-family: 'Fonte2'; /* Nome que você usará para referenciar a fonte */
+    src: url('Fontes/Garet-Book.woff2') format('woff2'); /* URL relativa para o arquivo .woff */
+    font-weight: normal; /* Defina o peso da fonte, se necessário */
+    font-style: normal;  /* Defina o estilo da fonte, se necessário */
+}
+@font-face {
+    font-family: 'Fonte3'; /* Nome que você usará para referenciar a fonte */
+    src: url('Fontes/Garet-Heavy.woff') format('woff'); /* URL relativa para o arquivo .woff */
+    font-weight: normal; /* Defina o peso da fonte, se necessário */
+    font-style: normal;  /* Defina o estilo da fonte, se necessário */
+}
+@font-face {
+    font-family: 'Fonte4'; /* Nome que você usará para referenciar a fonte */
+    src: url('Fontes/Garet-Heavy.woff2') format('woff2'); /* URL relativa para o arquivo .woff */
+    font-weight: normal; /* Defina o peso da fonte, se necessário */
+    font-style: normal;  /* Defina o estilo da fonte, se necessário */
+}
+/*-------------------------------Fonte de Texto ------------------------------------------------*/
+@font-face {
+    font-family: 'FonteTexto';
+    src: url('Fontes/Garet-Book.woff') format('woff');
+    src: url('Fontes/Garet-Book.woff2') format('woff2')
+}
+@font-face {
+    font-family: 'Fonte5'; /* Nome que você usará para referenciar a fonte */
+    src: url('Fontes/GlukEtiudaNo23-Semibold_Personal_Use.woff') format('woff'); /* URL relativa para o arquivo .woff */
+    font-weight: normal; /* Defina o peso da fonte, se necessário */
+    font-style: normal;  /* Defina o estilo da fonte, se necessário */
+}
+/***********************************************************************************************************/
+html, body {
+    height: 100%; /* Garante que o HTML e o body ocupem toda a altura da tela */
+    margin: 0; /* Remove a margem padrão do body */
+    overflow: hidden; /* Remove as barras de rolagem */
+}
+
+.planodefundo {
+    position: absolute; /* Remove a imagem da normalidade do fluxo do documento */
+    top: 0; /* Alinha a imagem ao topo */
+    left: 0; /* Alinha a imagem à esquerda */
+    width: 100vw; /* Define a largura da imagem para 100% da largura da viewport */
+    height: 100vh; /* Define a altura da imagem para 100% da altura da viewport */
+    object-fit: cover; /* Faz a imagem cobrir toda a área sem distorção */
+}
+/*********************************************************************************************************/
+.retangulo {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 1540px;          /* Largura do retângulo */
+    height: 200px;         /* Altura do retângulo */
+    background-color: #ffffff; /* Cor de fundo do retângulo */
+}
+/*******************************************************************************************************/
+.logotipo {
+    position: absolute;
+    top: -150px;
+    left: 10px;
+    width: 500px;
+    height: 500px;
+}
+/*******************************************************************************************************/
+/*************************************************************************************************************/
+.circle {
+    position: absolute;
+    top: 50px;
+    right: 248px;
+    width: 90px;          /* Largura do círculo */
+    height: 90px;         /* Altura do círculo */
+    background-color: #8f8f8f; /* Cor de fundo do círculo */
+    border: 7px solid #000000; /* Adiciona uma borda ao círculo */
+    border-radius: 50%;   /* Arredonda os cantos para criar um círculo */
+}
+/*************************************************************************************************************/
+.imglogin{
+    position: absolute;
+    top: 65px;
+    right: 257px;
+    height: 70px;
+    width: 90px;
+}
+/**************************************************************************************************************/
+.container {
+    position: absolute;
+    top: 65px;
+    right: 55px;
+    height: 30px;
+    width: 150px;
+    background-color: #ffffff;
+    padding: 20px;
+    border: none;
+}
+
+p {
+    position: absolute;
+    top: -12px;
+    left: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'FonteUsuario', sans-serif;
+}
+.p2{
+    position: absolute;
+    top: 15px;
+    left: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'FonteUsuario', sans-serif;
+}
+/****************************************************************************************************************/
+/*------------------------------------LogoTipo do Site------------------------------------------------*/
+.logotipo {
+    position: absolute;
+    top: -200px;
+    margin-left: 10px;
+    height: 600px;
+    /*Vertical*/
+    width: 600px;
+    /*Horizontal*/
+}
+
+/*----------------------------------------------------------------------------------------------------*/
+/*----------------------------------Textos Motivadores------------------------------------------------*/
+.textocima1 {
+    position: absolute;
+    top: 250px;
+    margin-left: 230px;
+    color: #3843db;
+    font-size: 110px;
+    font-family: 'Fonte5', sans-serif;
+    letter-spacing: 2px;
+}
+
+/*----------------------------------------------------------------------------------------------------*/
+.textomeio2 {
+    position: absolute;
+    top: 324px;
+    margin-left: 310px;
+    color: #3843db;
+    font-size: 110px;
+    font-family: 'Fonte5', sans-serif;
+    letter-spacing: 2px;
+}
+/*----------------------------------------------------------------------------------------------------*/
+.textobaixo3 {
+    position: absolute;
+    top: 394px;
+    margin-left: 165px;
+    color: #3843db;
+    font-size: 110px;
+    font-family: 'Fonte5', sans-serif;
+    letter-spacing: 2px;
+}
+/******************************************************************************************************/
+/* Estilos para a div que contém o formulário */
+.formulariopagina1 {
+    position: absolute;
+    top: 550px;
+    left: 90px;
+    height: 90px;
+    width: 600px;
+    padding: 10px;
+    background-color: #c8c8c8;
+    /* Cor de fundo do retângulo */
+    border-radius: 100px;
+    /* Arredonda os cantos com um raio de 15 pixels */
+    border: 2px solid #c8c8c8;
+    /* Borda do retângulo */
+    margin: 0px;
+    /* Margem ao redor do retângulo */
+}
+
+/* Estilos para os inputs de texto */
+input[type="text"] {
+    position: absolute;
+    top: 15px;
+    left: 0px;
+    width: 540px;
+    /* Largura do retângulo */
+    height: 50px;
+    /* Altura do retângulo */
+    padding: 15px;
+    background-color: #c8c8c8;
+    /* Cor de fundo do retângulo */
+    border: none;
+    /* Remove a borda padrão */
+    border-radius: 100px;
+    /* Arredonda os cantos com um raio de 100 pixels */
+    margin: 0px;
+    /* Margem ao redor do retângulo */
+    font-size: 25px;
+    font-family: 'FonteTexto', sans-serif;
+    font-weight: bold;
+    outline: none;
+    /* Remove o contorno padrão do navegador ao focar */
+    box-shadow: none;
+    /* Remove qualquer sombra que possa aparecer ao focar */
+}
+
+/* Remove qualquer borda ou efeito de foco */
+input[type="text"]:focus {
+    outline: none;
+    /* Remove o contorno padrão do navegador ao focar */
+    box-shadow: none;
+    /* Remove qualquer sombra ao focar */
+    border: none;
+    /* Certifica-se de que não há borda ao focar */
+}
+
+/* Estilos para o botão de submit */
+input[type="submit"] {
+    position: absolute;
+    top: 25px;
+    left: 565px;
+    height: 53px;
+    width: 53px;
+    background-color: #c8c8c8;
+    /* Cor de fundo padrão */
+    background-image: url('Imagem5/lupa\ copy.png');
+    /* Caminho para a imagem */
+    background-size: 250px 250px;
+    /* Ajusta o tamanho da imagem para 75% da largura e altura do botão */
+    background-repeat: no-repeat;
+    /* Impede a repetição da imagem */
+    background-position: center;
+    /* Centraliza a imagem no botão */
+    border: none;
+    /* Remove a borda padrão */
+    border-radius: 50%;
+    /* Bordas arredondadas para um formato circular */
+    cursor: pointer;
+    /* Muda o cursor para indicar que é clicável */
+    font-size: 0;
+    /* Remove o texto (opcional) */
+    transition: background-color 1s;
+    /* Transição suave para a cor de fundo */
+    outline: none;
+    /* Remove o contorno padrão do navegador */
+}
+
+/* Remove qualquer borda ou efeito de foco ao ser clicado */
+input[type="submit"]:focus {
+    outline: none;
+    /* Remove o contorno do foco */
+    box-shadow: none;
+    /* Remove qualquer sombra de foco */
+}
+/**************************************************************************************************************/
+.container2 {
+    position: absolute;
+    top: 230px;
+    right: 90px;
+    height: 380px;
+    width: 650px;
+    background-color: #fff;
+    padding: 20px;
+    border: 5px dotted #000; /* Adiciona uma borda pontilhada */
+}
+
+.respostasbanco {
+    position: absolute;
+    top: -12px;
+    left: 0px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'FonteUsuario', sans-serif;
+}
+
+/*******************************************************************************************************/
+.Correto {
+    position: absolute;
+    top: 435px; /* 50 pixels do topo do contêiner */
+    left: 100px; /* 1100 pixels da borda esquerda */
+    width: 200px; /* Largura do botão */
+    transform: translateX(-50%); /* Ajusta a posição para centralizar o botão */
+    background-color: #60c100; /* Cor de fundo do botão */
+    color: rgb(255, 255, 255); /* Cor do texto do botão */
+    border: none; /* Remove a borda padrão */
+    border-radius: 60px; /* Bordas arredondadas */
+    padding: 15px 22px; /* Espaçamento interno do botão */
+    font-size: 15px; /* Tamanho da fonte */
+    font-family: 'FonteBanco', sans-serif; /* Família da fonte */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s; /* Transições suaves */
+}
+
+.Correto:hover {
+    background-color: #0c9300; /* Cor de fundo quando o botão é hover */
+    color: #ffffff; /* Cor do texto quando o botão é hover */
+    transform: translateX(-50%) scale(1.05); /* Aumenta o tamanho do botão e ajusta a posição */
+    box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.2); /* Adiciona uma sombra suave ao botão */
+}
+.animate {
+    animation: scaleUp 0.5s ease-in-out;
+}
+
+@keyframes scaleUp {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/*************************************************************************************************************/
+.Incorreto {
+    position: absolute;
+    top: 435px; /* 50 pixels do topo do contêiner */
+    left: 310px; /* 1100 pixels da borda esquerda */
+    width: 200px; /* Largura do botão */
+    transform: translateX(-50%); /* Ajusta a posição para centralizar o botão */
+    background-color: #ff0000; /* Cor de fundo do botão */
+    color: rgb(255, 255, 255); /* Cor do texto do botão */
+    border: none; /* Remove a borda padrão */
+    border-radius: 60px; /* Bordas arredondadas */
+    padding: 15px 22px; /* Espaçamento interno do botão */
+    font-size: 15px; /* Tamanho da fonte */
+    font-family: 'FonteBanco', sans-serif; /* Família da fonte */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s; /* Transições suaves */
+}
+
+.Incorreto:hover {
+    background-color: #b90000; /* Cor de fundo quando o botão é hover */
+    color: #ffffff; /* Cor do texto quando o botão é hover */
+    transform: translateX(-50%) scale(1.05); /* Aumenta o tamanho do botão e ajusta a posição */
+    box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.2); /* Adiciona uma sombra suave ao botão */
+}
+.animate {
+    animation: scaleUp 0.5s ease-in-out;
+}
+
+@keyframes scaleUp {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/*************************************************************************************************************/

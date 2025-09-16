@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina 3</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename= 'styles3.css')}}">
+</head>
+
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        /* Estilos para o chat e elementos do formulário */
+        #chatbox {
+            position: fixed;
+            bottom: 0;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fff;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        #chatHeader {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            text-align: center;
+            position: relative;
+            border-radius: 10px 10px 0 0;
+        }
+
+        #closeChat {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #chatBody {
+            padding: 15px;
+            flex: 1;
+            overflow-y: auto;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            padding: 8px;
+            border-radius: 10px;
+            margin: 5px 0;
+            max-width: 80%;
+            display: inline-block;
+        }
+
+        /* Mensagens do usuário */
+        .user-message {
+            background-color: #ccc;
+            color: #333;
+            align-self: flex-start;
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+
+        /* Mensagens do bot */
+        .bot-message {
+            background-color: rgb(0, 89, 255);
+            color: whitesmoke;
+            align-self: flex-start;
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+
+        .typing-indicator {
+            display: none;
+            font-style: italic;
+            color: #888;
+        }
+
+        #chatFooter {
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+
+        #chatButtons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .chat-button:hover {
+            background: #0056b3;
+        }
+
+        /* Campo de entrada de mensagem */
+        #messageInput {
+            width: calc(100% - 20px);
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            height: 60px;
+            font-size: 14px;
+        }
+
+        /* Botão de enviar */
+        #sendMessage {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        #sendMessage:hover {
+            background: #0056b3;
+        }
+
+        /* Estilos para o Modal de Feedback */
+        #feedbackModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        #feedbackForm {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #feedbackForm h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* Estrelas do feedback */
+        .stars {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .stars .star {
+            font-size: 24px;
+            color: #ccc;
+            /* Cor padrão */
+            transition: color 0.2s ease-in-out;
+        }
+
+        .stars .star:hover,
+        .stars .star.hovered {
+            color: blue;
+            /* Cor ao passar o mouse */
+        }
+
+        .stars .star.selected {
+            color: #ffd700;
+            /* Cor quando selecionada */
+        }
+
+        #feedbackComment {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            height: 60px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        #submitFeedback {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        #submitFeedback:hover {
+            background: #0056b3;
+        }
+
+        /* Botão para abrir o chat */
+        #openChat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+
+        #openChat:hover {
+            background: #0056b3;
+        }
+
+        /* Estilo do overlay de loading */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            display: none;
+            /* Inicialmente escondido */
+        }
+
+        /* Estilo do spinner */
+        .loading-spinner {
+            border: 8px solid rgba(0, 0, 0, 0.1);
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+            /* Espaço abaixo do spinner */
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Estilo do texto de carregamento */
+        .loading-text {
+            font-size: 18px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Estilo para desativar o botão durante o carregamento */
+        .loading.active {
+            cursor: not-allowed;
+            background-color: #25A9F0;
+            /* Cor do botão durante o carregamento */
+        }
+    </style>
+    <!-- Imagem de plano de fundo do site -->
+    <img src="{{url_for('static', filename='images/planodefundo.png')}}" class="full-screen-image3"
+        alt="Imagem de Tela Cheia">
+
+    <!-- Logo do Site -->'
+    <img src="{{url_for('static', filename = 'images/EDUCATION-removebg-preview.png')}}" class="logosite3"
+        alt="LogoImage">
+
+    <!--Retangulo de Cadastro (Sombra)-->
+    <div class="retanguloSombra"></div>
+
+    <!--Retangulo de Cadastro-->
+    <div class="retangulo"></div>
+
+    <!--Textos Login-->
+    <div class="textocima">
+        <p>Cadastre-se e</p>
+    </div>
+    <div class="textomeio">
+        <p>venha ser nosso</p>
+    </div>
+    <div class="textobaixo">
+        <p>aluno</p>
+    </div>
+
+    <form action="{{ url_for('cadastro') }}" method="POST">
+        <!-- Retângulo 1 - Nome do usuário -->
+        <div class="retangulo01">
+            <input type="text" id="fname" name="fname" placeholder="NOME DE USUARIO:" class="nomeusuario" required>
+        </div>
+    
+        <!-- Retângulo 2 - Idade -->
+        <div class="retangulo02">
+            <input type="text" id="idade" name="idade" placeholder="IDADE:" class="idade" required>
+        </div>
+    
+        <!-- Retângulo 3 - E-mail -->
+        <div class="retangulo03">
+            <input type="email" id="email" name="email" placeholder="E-MAIL:" class="email" required>
+        </div>
+    
+        <!-- Retângulo 4 - Senha -->
+        <div class="retangulo04">
+            <input type="password" id="senha" name="senha" placeholder="SENHA:" class="senha" required>
+        </div>
+    
+        <!-- Botão para Cadastro -->
+        <input type="submit" value="CADASTRE-SE" class="botaocadastro" id="botaoCadastro">
+        <button type="button" class="btnjacadastro" id="btnJatenhoconta" onclick="jatenhocadastro()">Já tenho conta!</button>
+    </form>
+
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Carregando...</div>
+    </div>
+    <!-- Chat de Suporte -->
+    <div id="chatbox">
+        <div id="chatHeader">
+            Suporte Online
+            <button id="closeChat">&times;</button>
+        </div>
+        <div id="chatBody">
+            <div id="chatMessages"></div>
+            <div class="typing-indicator">...</div>
+        </div>
+        <div id="chatFooter">
+            <div id="chatButtons">
+                <button class="chat-button" id="aboutSite">Sobre o Site</button>
+                <button class="chat-button" id="questions">Tire suas dúvidas</button>
+                <button class="chat-button" id="whySite">O porquê do site?</button>
+                <button class="chat-button" id="giveFeedbackButton" style="display:none;">Dar Feedback</button>
+            </div>
+            <textarea id="messageInput" placeholder="Digite sua mensagem aqui..."></textarea>
+            <button id="sendMessage">Enviar</button>
+        </div>
+    </div>
+    <button id="openChat">
+        <img src="{{url_for('static', filename='Images/robot-icon.png')}}" alt="abrir o chat" width="40" height="40">
+    </button>
+    <!-- Modal de Feedback -->
+    <div id="feedbackModal">
+        <div id="feedbackForm">
+            <h2>Deixe seu Feedback</h2>
+            <div class="stars">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <textarea id="feedbackComment" placeholder="Deixe um comentário..."></textarea>
+            <button id="submitFeedback">Enviar Feedback</button>
+        </div>
+    </div>
+    <a href="https://altcha.org">Protegido por ALTCHA</a>
+
+    <script>
+        const chatbox = document.getElementById("chatbox");
+        const chatBody = document.getElementById("chatBody");
+        const chatMessages = document.getElementById("chatMessages");
+        const messageInput = document.getElementById("messageInput");
+        const sendMessage = document.getElementById("sendMessage");
+        const closeChat = document.getElementById("closeChat");
+        const feedbackModal = document.getElementById("feedbackModal");
+        const giveFeedbackButton = document.getElementById("giveFeedbackButton");
+        const stars = document.querySelectorAll(".star");
+        const openChatButton = document.getElementById('openChat');
+        let selectedRating = 0;
+
+        // Abre o chat e oculta o botão de abrir
+        openChatButton.addEventListener('click', function () {
+            chatbox.style.display = "flex";  // Exibe o chat
+            openChatButton.style.display = 'none';  // Oculta o botão de abrir o chat
+            chatBody.scrollTop = chatBody.scrollHeight;  // Scroll para baixo
+        });
+        // Função para fechar o chat
+        closeChat.addEventListener("click", function () {
+            chatbox.style.display = "none";  // Oculta o chat
+            openChatButton.style.display = "block";  // Mostra o botão de abrir chat
+        });
+
+        // Adiciona a mensagem do usuário
+        function addUserMessage(message) {
+            const messageDiv = document.createElement("div");
+            messageDiv.classList.add("message", "user-message");
+            messageDiv.innerText = message;
+            chatMessages.appendChild(messageDiv);
+        }
+
+        // Adiciona a mensagem do bot
+        function addBotMessage(message) {
+            const messageDiv = document.createElement("div");
+            messageDiv.classList.add("message", "bot-message");
+            messageDiv.innerText = message;
+            chatMessages.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight; // Scroll para baixo
+        }
+
+        // Simulação de resposta do bot
+        function simulateBotResponse(userMessage) {
+            const typingIndicator = document.querySelector(".typing-indicator");
+            typingIndicator.style.display = "block";
+
+            setTimeout(() => {
+                typingIndicator.style.display = "none";
+                if (userMessage === "sobre o site") {
+                    addBotMessage("Este site é um espaço de perguntas e respostas para concursos.");
+                } else if (userMessage === "tire suas dúvidas") {
+                    addBotMessage("Você pode fazer perguntas sobre o que precisar.");
+                    messageInput.style.display = "block"; // Exibir campo de entrada para dúvidas
+                } else if (userMessage === "o porquê do site?") {
+                    addBotMessage("O site é voltado a pessoas com dificuldade em seus estudos.");
+                }
+                giveFeedbackButton.style.display = "block"; // Exibe o botão de feedback
+            }, 1000);
+        }
+
+        // Envia a mensagem
+        sendMessage.onclick = function () {
+            const userMessage = messageInput.value.trim();
+            if (userMessage) {
+                addUserMessage(userMessage);
+                messageInput.value = '';
+                simulateBotResponse(userMessage.toLowerCase());
+            }
+        };
+
+        // Feedback
+        giveFeedbackButton.onclick = function () {
+            feedbackModal.style.display = "flex";
+        };
+
+        // Estrelas de Feedback
+        stars.forEach(star => {
+            star.addEventListener("click", () => {
+                selectedRating = star.getAttribute("data-value");
+                stars.forEach(s => s.classList.remove("selected"));
+                star.classList.add("selected");
+            });
+
+            star.addEventListener("mouseover", () => {
+                stars.forEach(s => s.classList.remove("hovered"));
+                star.classList.add("hovered");
+            });
+
+            star.addEventListener("mouseout", () => {
+                stars.forEach(s => s.classList.remove("hovered"));
+            });
+        });
+
+        // Envia Feedback com Enter
+        document.getElementById("feedbackComment").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault(); // Evita a nova linha
+                const feedbackComment = this.value.trim();
+                if (selectedRating > 0) { // Certifica-se de que uma avaliação foi selecionada
+                    addBotMessage(`Obrigado pelo seu feedback! Avaliação: ${selectedRating}, Comentário: ${feedbackComment}`);
+                    feedbackModal.style.display = "none"; // Fecha o modal
+                    this.value = ''; // Limpa o campo de entrada
+                    selectedRating = 0; // Reseta a avaliação
+                    stars.forEach(s => s.classList.remove("selected")); // Limpa as estrelas
+                    chatBody.scrollTop = chatBody.scrollHeight; // Scroll para baixo
+                } else {
+                    addBotMessage("Por favor, selecione uma avaliação antes de enviar o feedback.");
+                }
+            }
+        });
+
+
+        // Função para lidar com o clique nos botões do chat
+        function handleButtonClick(option) {
+            const userMessage = option.textContent.trim(); // Obter o texto do botão
+            addUserMessage(userMessage); // Adiciona a mensagem do usuário
+            messageInput.value = ''; // Limpa o campo de entrada
+            simulateBotResponse(userMessage.toLowerCase()); // Simula a resposta do bot
+        }
+
+        // Exemplo de uso dos botões (assumindo que você tenha botões com classe 'chat-button')
+        const chatButtons = document.querySelectorAll(".chat-button");
+        chatButtons.forEach(button => {
+            button.addEventListener("click", () => handleButtonClick(button));
+        });
+        // Envia a mensagem com Enter
+        messageInput.addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault(); // Evita a nova linha
+                const userMessage = messageInput.value.trim();
+                if (userMessage) {
+                    addUserMessage(userMessage);
+                    messageInput.value = '';
+                    simulateBotResponse(userMessage.toLowerCase());
+                }
+            }
+        });
+        // Simulação de resposta do bot
+        function simulateBotResponse(userMessage) {
+            const typingIndicator = document.querySelector(".typing-indicator");
+            typingIndicator.style.display = "block";
+
+            setTimeout(() => {
+                typingIndicator.style.display = "none";
+
+                // Verifica a mensagem do usuário e responde conforme os botões
+                if (userMessage === "sobre o site") {
+                    addBotMessage("Este site é um espaço de perguntas e respostas para concursos.");
+                } else if (userMessage === "tire suas dúvidas") {
+                    addBotMessage("Você pode fazer perguntas sobre o que precisar.");
+                    messageInput.style.display = "block"; // Exibir campo de entrada para dúvidas
+                } else if (userMessage === "o porquê do site?") {
+                    addBotMessage("O site é voltado a pessoas com dificuldade em seus estudos.");
+                }
+
+                giveFeedbackButton.style.display = "block"; // Exibe o botão de feedback
+            }, 5000);
+        }
+
+        // Envia a mensagem
+        sendMessage.onclick = function () {
+            const userMessage = messageInput.value.trim();
+            if (userMessage) {
+                addUserMessage(userMessage);
+                messageInput.value = '';
+                simulateBotResponse(userMessage.toLowerCase());
+            }
+        };
+        function jatenhocadastro() {
+            const button = document.getElementById('btnJatenhoconta');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+
+
+
+            button.classList.add('loading', 'active');
+            button.disabled = true;
+
+            loadingOverlay.style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = 'Entradaaluno.html';
+            }, 3000);
+        } function btncadastro() {
+            const button = document.getElementById('botaoCadastro');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+
+
+
+            button.classList.add('loading', 'active');
+            button.disabled = true;
+
+            loadingOverlay.style.display = 'flex';
+            setTimeout(() => {
+                window.location.href = 'Entradaaluno.html';
+            }, 3000);
+        }
+
+    </script>
+
+</body>
+
+</html>
